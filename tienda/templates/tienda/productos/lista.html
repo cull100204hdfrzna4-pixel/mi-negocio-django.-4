@@ -1,14 +1,38 @@
 {% extends 'base.html' %}
+
 {% block title %}Productos{% endblock %}
+
 {% block content %}
+
 <div class="card">
-    <h2>Lista de Productos</h2>
-    <a href="{% url 'crear_producto' %}" class="btn btn-success">+ Nuevo Producto</a>
+
+    <h2>📦 Catálogo de Productos</h2>
+
+    <br>
+
+    <a href="{% url 'crear_producto' %}" class="btn btn-primary">
+        + Nuevo Producto
+    </a>
+
+    <br><br>
+
+    {% if productos %}
+
     <table>
         <thead>
-            <tr><th>ID</th><th>Nombre</th><th>Precio</th><th>Stock</th><th>Categoría</th><th>Activo</th><th>Acciones</th></tr>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Categoría</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
         </thead>
+
         <tbody>
+
             {% for producto in productos %}
             <tr>
                 <td>{{ producto.id }}</td>
@@ -16,16 +40,48 @@
                 <td>${{ producto.precio }}</td>
                 <td>{{ producto.stock }}</td>
                 <td>{{ producto.categoria.nombre }}</td>
-                <td>{% if producto.activo %}✅{% else %}❌{% endif %}</td>
+
                 <td>
-                    <a href="{% url 'editar_producto' producto.pk %}" class="btn btn-warning">Editar</a>
-                    <a href="{% url 'eliminar_producto' producto.pk %}" class="btn btn-danger">Eliminar</a>
+                    {% if producto.activo %}
+                        ✅ Activo
+                    {% else %}
+                        ❌ Inactivo
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="{% url 'editar_producto' producto.pk %}"
+                       class="btn btn-warning">
+                        Editar
+                    </a>
+
+                    <a href="{% url 'eliminar_producto' producto.pk %}"
+                       class="btn btn-danger">
+                        Eliminar
+                    </a>
                 </td>
             </tr>
-            {% empty %}
-            <tr><td colspan="7">No hay productos registrados.</td></tr>
             {% endfor %}
+
         </tbody>
     </table>
+
+    {% else %}
+
+    <div class="card">
+        <h3>No hay registros aún</h3>
+        <p>
+            Todavía no existen productos registrados.
+        </p>
+
+        <a href="{% url 'crear_producto' %}"
+           class="btn btn-primary">
+           Crear primer producto
+        </a>
+    </div>
+
+    {% endif %}
+
 </div>
+
 {% endblock %}

@@ -1,28 +1,75 @@
 {% extends 'base.html' %}
+
 {% block title %}Categorías{% endblock %}
+
 {% block content %}
+
 <div class="card">
-    <h2>Lista de Categorías</h2>
-    <a href="{% url 'crear_categoria' %}" class="btn btn-success">+ Nueva Categoría</a>
+
+    <h2>📂 Gestión de Categorías</h2>
+
+    <br>
+
+    <a href="{% url 'crear_categoria' %}" class="btn btn-primary">
+        + Nueva Categoría
+    </a>
+
+    <br><br>
+
+    {% if categorias %}
+
     <table>
         <thead>
-            <tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Acciones</th></tr>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
         </thead>
+
         <tbody>
+
             {% for categoria in categorias %}
             <tr>
                 <td>{{ categoria.id }}</td>
                 <td>{{ categoria.nombre }}</td>
-                <td>{{ categoria.descripcion|default:"-" }}</td>
+                <td>{{ categoria.descripcion|default:"Sin descripción" }}</td>
+
                 <td>
-                    <a href="{% url 'editar_categoria' categoria.pk %}" class="btn btn-warning">Editar</a>
-                    <a href="{% url 'eliminar_categoria' categoria.pk %}" class="btn btn-danger">Eliminar</a>
+                    <a href="{% url 'editar_categoria' categoria.pk %}"
+                       class="btn btn-warning">
+                        Editar
+                    </a>
+
+                    <a href="{% url 'eliminar_categoria' categoria.pk %}"
+                       class="btn btn-danger">
+                        Eliminar
+                    </a>
                 </td>
             </tr>
-            {% empty %}
-            <tr><td colspan="4">No hay categorías registradas.</td></tr>
             {% endfor %}
+
         </tbody>
     </table>
+
+    {% else %}
+
+    <div class="card">
+        <h3>No hay categorías registradas</h3>
+
+        <p>
+            Todavía no existen categorías en el sistema.
+        </p>
+
+        <a href="{% url 'crear_categoria' %}"
+           class="btn btn-primary">
+           Crear primera categoría
+        </a>
+    </div>
+
+    {% endif %}
+
 </div>
+
 {% endblock %}
